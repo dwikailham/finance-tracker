@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+.env
+.env*.local
+.env.local
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+.vercel
+
+# PWA icons are generated at dev/build time by scripts/generate-icons.mjs
+public/icons/*.png

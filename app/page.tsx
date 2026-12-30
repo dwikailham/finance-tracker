@@ -452,11 +452,11 @@ export default function HomePage() {
   return (
     <div className="app">
       <header className="topbar">
-        <div>
+        <div className="topbar-title">
           <h1>💸 Finance Tracker</h1>
           <div className="subtitle">{session.user.email}</div>
         </div>
-        <div className="row" style={{ gap: 8 }}>
+        <div className="topbar-actions">
           <select
             className="month-select"
             value={month}

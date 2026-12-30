@@ -591,7 +591,13 @@ export function AnalysisView({
             <div className="chart" role="img" aria-label="Grafik total pengeluaran per bulan">
               {monthlyTotals.map(([key, value]) => (
                 <div className="chart-col" key={key} title={`${monthLabel(key)}: ${formatIDR(value)}`}>
-                  <span className="small muted">{Math.round(value / 1000)}rb</span>
+                  <span
+                    className={`chart-value ${key === month || value === maxMonthly ? "chart-value-visible" : ""}`}
+                  >
+                    {value >= 1000000
+                      ? `${(value / 1000000).toFixed(1).replace(".", ",")}jt`
+                      : `${Math.round(value / 1000)}rb`}
+                  </span>
                   <div
                     className={`chart-bar ${key === month ? "current" : ""}`}
                     style={{ height: `${Math.max(3, (value / maxMonthly) * 110)}px` }}

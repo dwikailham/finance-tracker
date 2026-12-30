@@ -42,7 +42,7 @@ export function monthLabel(key: string): string {
 export function shortMonthLabel(key: string): string {
   const [year, month] = key.split("-").map(Number);
   if (!year || !month) return key;
-  return `${MONTH_NAMES[month - 1].slice(0, 3)} ${String(year).slice(2)}`;
+  return MONTH_NAMES[month - 1].slice(0, 3);
 }
 
 /** "2026-12-30" -> "30 Des 2026" */

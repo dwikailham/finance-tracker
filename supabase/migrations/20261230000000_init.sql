@@ -158,3 +158,10 @@ create policy "budgets_update_own" on public.budgets
 drop policy if exists "budgets_delete_own" on public.budgets;
 create policy "budgets_delete_own" on public.budgets
   for delete using (auth.uid() = user_id);
+
+-- ------------------------------------------------------------ table grants
+-- RLS policies only apply after the authenticated role has table privileges.
+grant usage on schema public to authenticated;
+grant select, insert, update, delete
+  on table public.categories, public.expenses, public.budgets
+  to authenticated;
